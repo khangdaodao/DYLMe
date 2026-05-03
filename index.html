@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="troll.css">
+    <script src="https://kit.fontawesome.com/8595e0fce7.js" crossorigin="anonymous"></script>   
+    <title>Document</title>
+</head>
+<body>
+    <img src="img/tonton_camHoa.gif" height="200px" id="tonton">
+    <h2>Do you love me ???</h2>
+    <br>
+    <br>
+    <div class="container">
+        <a href="yes.html"><button type="button" class="yess" id="yes">Yes</button></a>
+        <button type="button" class="noo" id="no">No</button>
+    </div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var yesBtn = document.getElementById("yes");
+        var noBtn = document.getElementById("no");
+        var tontonImg = document.getElementById("tonton");
+
+        
+        var yesSize = 20;
+        yesBtn.style.fontSize = yesSize + "px";
+        var noSize = 20;
+        noBtn.style.fontSize = noSize +"px" ;
+
+        var noClickCount = 0;
+        var noMessages = [
+            "Đồng ý đi mò:<",
+            "Mình sẽ bùn lắm đó:(",
+            "Đồ đáng ghéc!",
+            "Đừng làm trái tim tui đau hic"
+        ];
+
+        var noImages = [
+            "img/tonton_namngua.gif",
+            "img/tonton_tuyet.gif",
+            "img/tonton_thatvong.jpg",
+            "img/tonton_khoc1.png"
+        ];
+
+        noBtn.addEventListener("click", function () {
+            noClickCount += 1;
+
+            var msgIndex = (noClickCount - 1) % noMessages.length;
+            noBtn.textContent = noMessages[msgIndex];
+
+            var imgIndex = (noClickCount - 1) % noImages.length;
+            tontonImg.src = noImages[imgIndex];
+
+            yesSize += 60;
+            yesBtn.style.fontSize = yesSize + "px";
+
+            if (noClickCount >= 10) {
+                noBtn.style.display = "none";
+                yesBtn.style.position = "fixed";
+                yesBtn.style.left = "0";
+                yesBtn.style.top = "0";
+                yesBtn.style.width = "100vw";
+                yesBtn.style.height = "100vh";
+                yesBtn.style.fontSize = "64px";
+                yesBtn.style.borderRadius = "0";
+                yesBtn.style.margin = "0";
+                yesBtn.style.display = "flex";
+                yesBtn.style.alignItems = "center";
+                yesBtn.style.justifyContent = "center";
+                yesBtn.style.zIndex = "999";
+                yesBtn.style.transform = scale(1);
+                yesBtn.style.transition = 0;
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>

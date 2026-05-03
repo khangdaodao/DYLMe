@@ -1,0 +1,38 @@
+*,*::after,*::before {
+    box-sizing: border-box;
+    margin : 0;
+}
+body {
+    display: flex;
+    align-items: center;
+    height : 100vh;
+    justify-content: center;
+    flex-direction: column;
+    background-color: brown;
+}
+.yess {
+    text-align: center;
+
+    background-color: rgb(158, 252, 220);
+    color: rgb(161, 160, 160);
+}
+.noo {
+    text-align: center;
+    background-color: rgb(241, 178, 233);
+    color: rgb(161, 160, 160);
+}
+button {
+    border : none ;
+    border-radius: 15px;
+    padding : 12px 24px;
+    margin :15px;
+    width : auto;
+    height: auto;
+    line-height: 1.2;
+
+}
+button:hover {
+    transform: scale(0.8);
+    transition : 0.3s;
+    cursor: pointer;
+}
