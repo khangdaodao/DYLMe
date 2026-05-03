@@ -1,38 +1,126 @@
-*,*::after,*::before {
+*,
+*::after,
+*::before {
     box-sizing: border-box;
-    margin : 0;
+    margin: 0;
 }
+
+:root {
+    --bg-color: brown;
+    --yes-color: rgb(158, 252, 220);
+    --no-color: rgb(241, 178, 233);
+    --text-soft: rgb(161, 160, 160);
+}
+
 body {
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    height : 100vh;
     justify-content: center;
-    flex-direction: column;
-    background-color: brown;
+    padding: 20px;
+    background-color: var(--bg-color);
+    overflow: hidden;
 }
+
+.page {
+    width: min(92vw, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#tonton {
+    width: clamp(180px, 40vw, 280px);
+    height: auto;
+    display: block;
+}
+
+h2 {
+    text-align: center;
+    font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+    line-height: 1.25;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
 .yess {
     text-align: center;
-
-    background-color: rgb(158, 252, 220);
-    color: rgb(161, 160, 160);
+    background-color: var(--yes-color);
+    color: var(--text-soft);
+    white-space: nowrap;
+    word-break: normal;
+    max-width: none;
 }
 .noo {
     text-align: center;
-    background-color: rgb(241, 178, 233);
-    color: rgb(161, 160, 160);
+    background-color: var(--no-color);
+    color: var(--text-soft);
 }
 button {
-    border : none ;
+    border : none;
     border-radius: 15px;
     padding : 12px 24px;
-    margin :15px;
+    margin : 0;
     width : auto;
     height: auto;
     line-height: 1.2;
-
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    max-width: min(86vw, 460px);
+    word-break: break-word;
 }
 button:hover {
     transform: scale(0.8);
     transition : 0.3s;
     cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 14px;
+    }
+
+    .page {
+        width: min(96vw, 520px);
+        gap: 16px;
+    }
+
+    .container {
+        gap: 10px;
+    }
+
+    button {
+        padding: 11px 16px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    #tonton {
+        width: min(70vw, 220px);
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .container a {
+        width: 100%;
+    }
+
+    .container button {
+        width: 100%;
+    }
 }

@@ -8,14 +8,14 @@
     <title>Document</title>
 </head>
 <body>
-    <img src="img/tonton_camHoa.gif" height="200px" id="tonton">
-    <h2>Do you love me ???</h2>
-    <br>
-    <br>
-    <div class="container">
-        <a href="yes.html"><button type="button" class="yess" id="yes">Yes</button></a>
-        <button type="button" class="noo" id="no">No</button>
-    </div>
+    <main class="page">
+        <img src="img/tonton_camHoa.gif" id="tonton" alt="tonton">
+        <h2>Do you love me ???</h2>
+        <div class="container">
+            <a href="yes.html"><button type="button" class="yess" id="yes">Yes</button></a>
+            <button type="button" class="noo" id="no">No</button>
+        </div>
+    </main>
 
 
 <script>
@@ -23,6 +23,9 @@
         var yesBtn = document.getElementById("yes");
         var noBtn = document.getElementById("no");
         var tontonImg = document.getElementById("tonton");
+        var page = document.querySelector(".page");
+        var yesLink = yesBtn.closest("a");
+        var yesHref = yesLink ? yesLink.getAttribute("href") : "yes.html";
 
         
         var yesSize = 20;
@@ -41,8 +44,8 @@
         var noImages = [
             "img/tonton_namngua.gif",
             "img/tonton_tuyet.gif",
-            "img/tonton_thatvong.jpg",
-            "img/tonton_khoc1.png"
+            "img/tontonthatvong.png",
+            "img/tontonkhoc1.png"
         ];
 
         noBtn.addEventListener("click", function () {
@@ -54,11 +57,31 @@
             var imgIndex = (noClickCount - 1) % noImages.length;
             tontonImg.src = noImages[imgIndex];
 
-            yesSize += 60;
+            yesSize += 12;
             yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.whiteSpace = "nowrap";
 
-            if (noClickCount >= 10) {
-                noBtn.style.display = "none";
+            if (noClickCount >= 7) {
+                page.remove();
+                noBtn.remove();
+                tontonImg.remove();
+                yesLink.remove();
+                document.body.innerHTML = "";
+
+                var finalYesLink = document.createElement("a");
+                finalYesLink.href = yesHref;
+                finalYesLink.style.display = "block";
+                finalYesLink.style.width = "100vw";
+                finalYesLink.style.height = "100vh";
+                document.body.appendChild(finalYesLink);
+                finalYesLink.appendChild(yesBtn);
+
+                document.documentElement.style.overflow = "hidden";
+                document.body.style.overflow = "hidden";
+                document.body.style.padding = "0";
+                document.body.style.margin = "0";
+                document.body.style.display = "block";
+
                 yesBtn.style.position = "fixed";
                 yesBtn.style.left = "0";
                 yesBtn.style.top = "0";
@@ -67,15 +90,22 @@
                 yesBtn.style.fontSize = "64px";
                 yesBtn.style.borderRadius = "0";
                 yesBtn.style.margin = "0";
+                yesBtn.style.padding = "0";
                 yesBtn.style.display = "flex";
                 yesBtn.style.alignItems = "center";
                 yesBtn.style.justifyContent = "center";
                 yesBtn.style.zIndex = "999";
-                yesBtn.style.transform = scale(1);
-                yesBtn.style.transition = 0;
+                yesBtn.style.transform = "none";
+                yesBtn.style.transition = "none";
+                yesBtn.style.whiteSpace = "nowrap";
+                yesBtn.style.wordBreak = "normal";
+                yesBtn.onmouseenter = null;
+                yesBtn.onmouseleave = null;
             }
         });
     });
+
+    
 </script>
 
 </body>
